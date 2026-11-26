@@ -26,14 +26,6 @@ export default function Dock({
           ♪
         </button>
       ) : null}
-      <button
-        type="button"
-        className="nh-dock__btn"
-        aria-label={t.top}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      >
-        ↑
-      </button>
     </div>
   );
 }

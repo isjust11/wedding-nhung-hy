@@ -27,6 +27,7 @@ import Rsvp from './Rsvp';
 import Gifts from './Gifts';
 import Footer from './Footer';
 import Dock from './Dock';
+import Reveal from './Reveal';
 
 function FontLinks({ hrefs }: { hrefs: string[] }) {
   useEffect(() => {
@@ -141,16 +142,36 @@ export default function NhungHyTemplate({
               >
                 <AutoScroll enabled={effects.autoScroll && !isEditing} speed={effects.autoScrollSpeed} />
                 <main>
-                  <Hero />
-                  <Families />
-                  <Couple />
-                  <Meta />
-                  <Events />
-                  <Schedule />
-                  <Gallery />
-                  <Rsvp />
-                  <Gifts />
-                  <Footer />
+                  <Reveal delay={0.05}>
+                    <Hero />
+                  </Reveal>
+                  <Reveal delay={0.04}>
+                    <Families />
+                  </Reveal>
+                  <Reveal>
+                    <Couple />
+                  </Reveal>
+                  <Reveal>
+                    <Meta />
+                  </Reveal>
+                  <Reveal>
+                    <Events />
+                  </Reveal>
+                  <Reveal>
+                    <Schedule />
+                  </Reveal>
+                  <Reveal>
+                    <Gallery />
+                  </Reveal>
+                  <Reveal>
+                    <Rsvp />
+                  </Reveal>
+                  <Reveal>
+                    <Gifts />
+                  </Reveal>
+                  <Reveal>
+                    <Footer />
+                  </Reveal>
                 </main>
                 <Dock
                   music={effects.musicEnabled}

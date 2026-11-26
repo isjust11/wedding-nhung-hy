@@ -52,67 +52,63 @@ export default function Rsvp() {
   };
 
   return (
-    <section className="nh-section nh-section--paper" id="nh-rsvp">
-      <p className="nh-kicker">RSVP</p>
-      <h2 className="nh-title">{t.rsvp}</h2>
+    <section className="nh-section nh-section--paper nh-rsvp-section" id="nh-rsvp">
+      <p className="nh-kicker"></p>
+      <h2 className="nh-title nh-rsvp-section__title">{t.rsvp}</h2>
+      <span className="nh-rsvp-section__rule" aria-hidden="true" />
       {deadline ? (
-        <p className="nh-lead">
-          {t.rsvpBefore} {deadline}
+        <p className="nh-rsvp-section__deadline">
+          {t.rsvpBefore}
+          <span>{deadline}</span>
         </p>
       ) : null}
 
       {status === 'done' ? (
-        <div>
+        <div className="nh-rsvp-done">
           <p className="nh-thanks">{t.thanks}</p>
           {!eventSlug ? <small className="nh-preview">{t.previewNote}</small> : null}
         </div>
       ) : (
         <form className="nh-rsvp" onSubmit={submit} noValidate>
-          <label className="nh-label" htmlFor="nh-rsvp-name">
-            {t.nameLabel}
+          <label className="nh-field" htmlFor="nh-rsvp-name">
+            <span className="nh-field__label">{t.nameLabel}</span>
+            <input
+              id="nh-rsvp-name"
+              className="nh-field__input"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder=" "
+              autoComplete="name"
+              maxLength={80}
+            />
           </label>
-          <input
-            id="nh-rsvp-name"
-            className="nh-input"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t.nameLabel}
-            autoComplete="name"
-            maxLength={80}
-          />
 
-          <p className="nh-label">{t.attendingLabel}</p>
-          <div className="nh-radios" role="radiogroup">
-            {[
-              { value: true, label: t.yes },
-              { value: false, label: t.no },
-            ].map((opt) => (
-              <label key={String(opt.value)} className={`nh-radio${attending === opt.value ? ' is-on' : ''}`}>
-                <input
-                  type="radio"
-                  name="attending"
-                  checked={attending === opt.value}
-                  onChange={() => setAttending(opt.value)}
-                />
-                {opt.label}
-              </label>
-            ))}
+          <div className="nh-field">
+            <span className="nh-field__label">{t.attendingLabel}</span>
+            <div className="nh-seg" role="group" aria-label={t.attendingLabel}>
+              <button type="button" aria-pressed={attending} onClick={() => setAttending(true)}>
+                {t.yes}
+              </button>
+              <button type="button" aria-pressed={!attending} onClick={() => setAttending(false)}>
+                {t.no}
+              </button>
+            </div>
           </div>
 
-          <p className="nh-label">{t.guestOf}</p>
-          <div className="nh-radios" role="radiogroup">
-            {[
-              { value: 'groom' as const, label: t.groomGuest },
-              { value: 'bride' as const, label: t.brideGuest },
-            ].map((opt) => (
-              <label key={opt.value} className={`nh-radio${side === opt.value ? ' is-on' : ''}`}>
-                <input type="radio" name="side" checked={side === opt.value} onChange={() => setSide(opt.value)} />
-                {opt.label}
-              </label>
-            ))}
+          <div className="nh-field">
+            <span className="nh-field__label">{t.guestOf}</span>
+            <div className="nh-seg" role="group" aria-label={t.guestOf}>
+              <button type="button" aria-pressed={side === 'groom'} onClick={() => setSide('groom')}>
+                {t.groomGuest}
+              </button>
+              <button type="button" aria-pressed={side === 'bride'} onClick={() => setSide('bride')}>
+                {t.brideGuest}
+              </button>
+            </div>
           </div>
 
           {error ? <p className="nh-error">{error}</p> : null}
+
           <button type="submit" className="nh-submit" disabled={status === 'sending'}>
             {status === 'sending' ? t.sending : t.submit}
           </button>

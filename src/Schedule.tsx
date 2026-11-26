@@ -2,6 +2,7 @@
 
 import { list, parseEventDate, text, type ScheduleItem } from './fields';
 import { useNhungHy } from './context';
+import Reveal from './Reveal';
 
 function MonthCalendar({ date }: { date: Date }) {
   const { t, lang } = useNhungHy();
@@ -60,15 +61,19 @@ export default function Schedule() {
           <h2 className="nh-title">{t.schedule}</h2>
           <ul className="nh-schedule" data-slot="schedule">
             {items.map((item, i) => (
-              <li key={i}>
+              <Reveal key={i} as="li" delay={i * 0.06} y={18}>
                 <span className="nh-schedule__time">{text(item.time)}</span>
                 <span className="nh-schedule__label">{text(item.label)}</span>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </>
       ) : null}
-      {eventDate ? <MonthCalendar date={eventDate} /> : null}
+      {eventDate ? (
+        <Reveal delay={0.12} y={20}>
+          <MonthCalendar date={eventDate} />
+        </Reveal>
+      ) : null}
     </section>
   );
 }

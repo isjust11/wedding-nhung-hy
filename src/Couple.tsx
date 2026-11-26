@@ -3,6 +3,7 @@
 import { NH } from './assets';
 import { fieldStyle, text } from './fields';
 import { useNhungHy } from './context';
+import Reveal from './Reveal';
 
 export default function Couple() {
   const { data, groom, bride } = useNhungHy();
@@ -14,32 +15,36 @@ export default function Couple() {
   return (
     <section className="nh-section nh-section--paper" id="nh-couple">
       <div className="nh-couple">
-        <div>
-          <p className="nh-person__role" data-slot="groomTitle" style={fieldStyle(data.groomTitle)}>
-            {groomTitle}
-          </p>
-          <p className="nh-person__name" data-slot="groomName" style={fieldStyle(data.groomName)}>
-            {groom}
-          </p>
-          {groomPhoto ? (
-            <div className="nh-person__photo">
-              <img src={groomPhoto} alt="" data-slot="groomPhoto" />
-            </div>
-          ) : null}
-        </div>
-        <div>
-          <p className="nh-person__role" data-slot="brideTitle" style={fieldStyle(data.brideTitle)}>
-            {brideTitle}
-          </p>
-          <p className="nh-person__name" data-slot="brideName" style={fieldStyle(data.brideName)}>
-            {bride}
-          </p>
-          {bridePhoto ? (
-            <div className="nh-person__photo">
-              <img src={bridePhoto} alt="" data-slot="bridePhoto" />
-            </div>
-          ) : null}
-        </div>
+        <Reveal y={24}>
+          <div>
+            <p className="nh-person__role" data-slot="groomTitle" style={fieldStyle(data.groomTitle)}>
+              {groomTitle}
+            </p>
+            <p className="nh-person__name" data-slot="groomName" style={fieldStyle(data.groomName)}>
+              {groom}
+            </p>
+            {groomPhoto ? (
+              <div className="nh-person__photo">
+                <img src={groomPhoto} alt="" data-slot="groomPhoto" />
+              </div>
+            ) : null}
+          </div>
+        </Reveal>
+        <Reveal delay={0.12} y={24}>
+          <div>
+            <p className="nh-person__role" data-slot="brideTitle" style={fieldStyle(data.brideTitle)}>
+              {brideTitle}
+            </p>
+            <p className="nh-person__name" data-slot="brideName" style={fieldStyle(data.brideName)}>
+              {bride}
+            </p>
+            {bridePhoto ? (
+              <div className="nh-person__photo">
+                <img src={bridePhoto} alt="" data-slot="bridePhoto" />
+              </div>
+            ) : null}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

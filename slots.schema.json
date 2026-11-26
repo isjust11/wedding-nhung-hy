@@ -25,7 +25,7 @@
         "effectConfetti": true,
         "effectEnvelope": true,
         "autoScroll": false,
-        "musicEnabled": false
+        "musicEnabled": true
       },
       "config": { "display": "1" }
     },
@@ -290,8 +290,8 @@
     },
     "album": {
       "type": "ARRAY",
-      "labelVi": "Album quạt ảnh",
-      "labelEn": "Album",
+      "labelVi": "Album ảnh cưới",
+      "labelEn": "Wedding album",
       "required": false,
       "enabled": true,
       "itemSchema": {
