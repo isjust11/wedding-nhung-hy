@@ -122,7 +122,7 @@ export default function NhungHyTemplate({
         <div
           className="nh el-invite-root"
           data-el-theme="1"
-          data-template="wedding-template-1"
+          data-template="wedding-nhung-hy"
           style={{
             ...themeToCssVars(tokens),
             ['--nh-velvet-img' as string]: `url(${NH.velvet})`,

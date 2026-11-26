@@ -1,5 +1,5 @@
 {
-  "id": "wedding-template-1",
+  "id": "wedding-nhung-hy",
   "name": "Nhung Hỷ — Song hỷ nhung đỏ",
   "entry": "./src/index.tsx",
   "schema": "./slots.schema.json",
