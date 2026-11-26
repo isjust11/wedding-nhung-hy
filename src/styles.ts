@@ -672,11 +672,24 @@ export const NHUNG_HY_CSS = `
 .nh-dock__btn {
   width: 46px; height: 46px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f0d78c, #b8860b 60%, #8a6a12);
+  border: 2px solid transparent;
+  background: radial-gradient(circle at 35% 30%,rgb(137, 204, 243), rgb(111, 173, 209) 60%, rgb(83, 142, 175));
   color: var(--el-velvet);
   display: grid; place-items: center;
   box-shadow: 0 10px 22px rgba(0,0,0,0.35);
   font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.nh-dock__btn--music.is-playing {
+  border-color: var(--el-velvet);
+  box-shadow:
+    0 0 0 2px rgba(142, 27, 38, 0.25),
+    0 10px 22px rgba(0,0,0,0.35);
+  animation: nh-dock-spin 4s linear infinite;
+}
+@keyframes nh-dock-spin {
+  to { transform: rotate(360deg); }
 }
 
 @media (max-width: 420px) {

@@ -5,7 +5,7 @@ export { resolveThemeTokens, themeToCssVars, NHUNG_HY_DEFAULT_THEME } from './th
 export type { ThemeTokens } from './theme';
 export type { NhungHyEventData } from './fields';
 
-export const templateId = 'wedding-template-1' as const;
+export const templateId = 'wedding-nhung-hy' as const;
 
 export const templateMeta = {
   id: templateId,

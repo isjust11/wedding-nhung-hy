@@ -18,7 +18,7 @@ export default function Dock({
       {music ? (
         <button
           type="button"
-          className="nh-dock__btn"
+          className={`nh-dock__btn nh-dock__btn--music${playing ? ' is-playing' : ''}`}
           onClick={onToggleSound}
           aria-label={playing ? t.musicOff : t.musicOn}
           aria-pressed={playing}

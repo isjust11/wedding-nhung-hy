@@ -1,7 +1,7 @@
-# @eventlab/template-wedding-template-1
+# @eventlab/template-wedding-nhung-hy
 
 Thiệp **Song hỷ nhung đỏ**.
 
-- Slug: `wedding-template-1`
-- Demo host: `/template/wedding-template-1`
+- Slug: `wedding-nhung-hy`
+- Demo host: `/template/wedding-nhung-hy`
 - Assets: imported from `assets/` (bundled by Next via `transpilePackages`)
