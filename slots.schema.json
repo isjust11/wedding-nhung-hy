@@ -1,0 +1,373 @@
+{
+  "title": "WeddingNhungHyTemplateSlots",
+  "description": "Admin-importable slot contract for wedding-nhung-hy (Song hỷ nhung đỏ).",
+  "data": {
+    "theme": {
+      "type": "THEME",
+      "labelVi": "Giao diện",
+      "labelEn": "Theme",
+      "required": false,
+      "enabled": true,
+      "value": {
+        "accent": "#9b1b2f",
+        "accentSoft": "#c45c6a",
+        "ink": "#2a1216",
+        "muted": "#7a555c",
+        "bg": "#fbf7f2",
+        "bgSoft": "#f3ebe3",
+        "onAccent": "#fff8f0",
+        "gold": "#d4af37",
+        "velvet": "#6e0f1f",
+        "fontDisplay": "\"Cormorant Garamond\", \"Times New Roman\", serif",
+        "fontScript": "\"Great Vibes\", \"Cormorant Garamond\", cursive",
+        "fontBody": "\"Be Vietnam Pro\", system-ui, sans-serif",
+        "fontSans": "\"Montserrat\", \"Be Vietnam Pro\", system-ui, sans-serif",
+        "effectConfetti": true,
+        "effectEnvelope": true,
+        "autoScroll": false,
+        "musicEnabled": false
+      },
+      "config": { "display": "1" }
+    },
+    "coverImage": {
+      "type": "IMAGE",
+      "labelVi": "Ảnh bìa / phong bì",
+      "labelEn": "Cover image",
+      "required": false,
+      "enabled": true,
+      "value": "/templates/wedding-nhung-hy/demo/bia.webp",
+      "config": { "display": "1" }
+    },
+    "couplePhoto": {
+      "type": "IMAGE",
+      "labelVi": "Ảnh cặp đôi (thẻ trong phong bì)",
+      "labelEn": "Couple photo",
+      "required": false,
+      "enabled": true,
+      "value": "/templates/wedding-nhung-hy/demo/bia.webp",
+      "config": { "display": "1" }
+    },
+    "groomName": {
+      "type": "TEXT",
+      "labelVi": "Tên chú rể",
+      "labelEn": "Groom name",
+      "required": true,
+      "enabled": true,
+      "value": "Nguyễn Văn Hoàng",
+      "config": { "display": "1" }
+    },
+    "brideName": {
+      "type": "TEXT",
+      "labelVi": "Tên cô dâu",
+      "labelEn": "Bride name",
+      "required": true,
+      "enabled": true,
+      "value": "Trần Thị Lan",
+      "config": { "display": "1" }
+    },
+    "groomTitle": {
+      "type": "TEXT",
+      "labelVi": "Danh xưng chú rể",
+      "labelEn": "Groom title",
+      "required": false,
+      "enabled": true,
+      "value": "Trưởng nam",
+      "config": { "display": "1" }
+    },
+    "brideTitle": {
+      "type": "TEXT",
+      "labelVi": "Danh xưng cô dâu",
+      "labelEn": "Bride title",
+      "required": false,
+      "enabled": true,
+      "value": "Thứ nữ",
+      "config": { "display": "1" }
+    },
+    "eventDate": {
+      "type": "DATE",
+      "labelVi": "Ngày giờ tổ chức",
+      "labelEn": "Event date",
+      "required": true,
+      "enabled": true,
+      "value": "2026-12-12T17:00:00+07:00",
+      "config": { "display": "1" }
+    },
+    "eventDateDisplay": {
+      "type": "TEXT",
+      "labelVi": "Ngày hiển thị",
+      "labelEn": "Display date",
+      "required": true,
+      "enabled": true,
+      "value": "12.12.2026",
+      "config": { "display": "1" }
+    },
+    "lunarDate": {
+      "type": "TEXT",
+      "labelVi": "Ngày âm lịch",
+      "labelEn": "Lunar date",
+      "required": false,
+      "enabled": true,
+      "value": "4 tháng Mười Một năm Bính Ngọ",
+      "config": { "display": "1" }
+    },
+    "city": {
+      "type": "TEXT",
+      "labelVi": "Thành phố",
+      "labelEn": "City",
+      "required": true,
+      "enabled": true,
+      "value": "Hà Nội",
+      "config": { "display": "1" }
+    },
+    "venue": {
+      "type": "TEXT",
+      "labelVi": "Nơi tổ chức",
+      "labelEn": "Venue",
+      "required": true,
+      "enabled": true,
+      "value": "Trung tâm tiệc cưới",
+      "config": { "display": "1" }
+    },
+    "address": {
+      "type": "TEXT",
+      "labelVi": "Địa chỉ",
+      "labelEn": "Address",
+      "required": false,
+      "enabled": true,
+      "value": "Tại tư gia / nhà hàng",
+      "config": { "display": "1" }
+    },
+    "mapsUrl": {
+      "type": "URL",
+      "labelVi": "Link Google Maps",
+      "labelEn": "Maps URL",
+      "required": false,
+      "enabled": true,
+      "value": "https://maps.google.com",
+      "config": { "display": "1" }
+    },
+    "hosts": {
+      "type": "TEXT",
+      "labelVi": "Chủ trì",
+      "labelEn": "Hosts",
+      "required": false,
+      "enabled": true,
+      "value": "Gia đình hai họ trân trọng báo tin",
+      "config": { "display": "1" }
+    },
+    "welcomeLines": {
+      "type": "TEXT_ARRAY",
+      "labelVi": "Lời mời",
+      "labelEn": "Welcome lines",
+      "required": false,
+      "enabled": true,
+      "value": ["Trân trọng kính mời quý khách tới dự", "lễ thành hôn của con chúng tôi"],
+      "config": { "display": "1" }
+    },
+    "groomFather": {
+      "type": "TEXT",
+      "labelVi": "Bố nhà trai",
+      "labelEn": "Groom's father",
+      "required": false,
+      "enabled": true,
+      "value": "Ông Nguyễn Văn Bình",
+      "config": { "display": "1" }
+    },
+    "groomMother": {
+      "type": "TEXT",
+      "labelVi": "Mẹ nhà trai",
+      "labelEn": "Groom's mother",
+      "required": false,
+      "enabled": true,
+      "value": "Bà Lê Thị Hoa",
+      "config": { "display": "1" }
+    },
+    "groomAddress": {
+      "type": "TEXT",
+      "labelVi": "Địa chỉ nhà trai",
+      "labelEn": "Groom's address",
+      "required": false,
+      "enabled": true,
+      "value": "Ba Đình, Hà Nội",
+      "config": { "display": "1" }
+    },
+    "brideFather": {
+      "type": "TEXT",
+      "labelVi": "Bố nhà gái",
+      "labelEn": "Bride's father",
+      "required": false,
+      "enabled": true,
+      "value": "Ông Trần Văn Phúc",
+      "config": { "display": "1" }
+    },
+    "brideMother": {
+      "type": "TEXT",
+      "labelVi": "Mẹ nhà gái",
+      "labelEn": "Bride's mother",
+      "required": false,
+      "enabled": true,
+      "value": "Bà Phạm Thị Mai",
+      "config": { "display": "1" }
+    },
+    "brideAddress": {
+      "type": "TEXT",
+      "labelVi": "Địa chỉ nhà gái",
+      "labelEn": "Bride's address",
+      "required": false,
+      "enabled": true,
+      "value": "Cầu Giấy, Hà Nội",
+      "config": { "display": "1" }
+    },
+    "groomPhoto": {
+      "type": "IMAGE",
+      "labelVi": "Ảnh chú rể",
+      "labelEn": "Groom photo",
+      "required": false,
+      "enabled": true,
+      "value": "/templates/wedding-nhung-hy/demo/chu-re.webp",
+      "config": { "display": "1" }
+    },
+    "bridePhoto": {
+      "type": "IMAGE",
+      "labelVi": "Ảnh cô dâu",
+      "labelEn": "Bride photo",
+      "required": false,
+      "enabled": true,
+      "value": "/templates/wedding-nhung-hy/demo/co-dau.webp",
+      "config": { "display": "1" }
+    },
+    "events": {
+      "type": "ARRAY",
+      "labelVi": "Các nghi lễ",
+      "labelEn": "Ceremonies",
+      "required": false,
+      "enabled": true,
+      "itemSchema": {
+        "label": { "type": "TEXT", "labelVi": "Tên nghi lễ", "labelEn": "Label" },
+        "time": { "type": "TEXT", "labelVi": "Giờ", "labelEn": "Time" },
+        "dateDisplay": { "type": "TEXT", "labelVi": "Ngày hiển thị", "labelEn": "Display date" },
+        "venue": { "type": "TEXT", "labelVi": "Địa điểm", "labelEn": "Venue" },
+        "address": { "type": "TEXT", "labelVi": "Địa chỉ", "labelEn": "Address" },
+        "mapsUrl": { "type": "URL", "labelVi": "Link Maps", "labelEn": "Maps URL" }
+      },
+      "value": [
+        {
+          "label": "Lễ vu quy",
+          "time": "09:00",
+          "dateDisplay": "12.12.2026",
+          "venue": "Tư gia nhà gái",
+          "address": "Cầu Giấy, Hà Nội",
+          "mapsUrl": "https://maps.google.com"
+        },
+        {
+          "label": "Lễ thành hôn",
+          "time": "17:00",
+          "dateDisplay": "12.12.2026",
+          "venue": "Tư gia nhà trai",
+          "address": "Ba Đình, Hà Nội",
+          "mapsUrl": "https://maps.google.com"
+        }
+      ],
+      "config": { "display": "1" }
+    },
+    "schedule": {
+      "type": "ARRAY",
+      "labelVi": "Chương trình tiệc",
+      "labelEn": "Schedule",
+      "required": false,
+      "enabled": true,
+      "itemSchema": {
+        "time": { "type": "TEXT", "labelVi": "Giờ", "labelEn": "Time" },
+        "label": { "type": "TEXT", "labelVi": "Nội dung", "labelEn": "Label" }
+      },
+      "value": [
+        { "time": "17h00", "label": "Đón khách" },
+        { "time": "18h00", "label": "Khai tiệc" },
+        { "time": "18h30", "label": "Cắt bánh, rót rượu" },
+        { "time": "19h00", "label": "Giao lưu" }
+      ],
+      "config": { "display": "1" }
+    },
+    "album": {
+      "type": "ARRAY",
+      "labelVi": "Album quạt ảnh",
+      "labelEn": "Album",
+      "required": false,
+      "enabled": true,
+      "itemSchema": {
+        "url": { "type": "IMAGE", "labelVi": "Ảnh", "labelEn": "Photo" }
+      },
+      "value": [
+        { "url": "/templates/wedding-nhung-hy/demo/album-01.webp" },
+        { "url": "/templates/wedding-nhung-hy/demo/album-02.webp" },
+        { "url": "/templates/wedding-nhung-hy/demo/album-03.webp" },
+        { "url": "/templates/wedding-nhung-hy/demo/album-04.webp" }
+      ],
+      "config": { "display": "1" }
+    },
+    "gifts": {
+      "type": "ARRAY",
+      "labelVi": "Mừng cưới",
+      "labelEn": "Gifts",
+      "required": false,
+      "enabled": true,
+      "itemSchema": {
+        "owner": { "type": "TEXT", "labelVi": "Chủ tài khoản", "labelEn": "Owner" },
+        "bank": { "type": "TEXT", "labelVi": "Ngân hàng", "labelEn": "Bank" },
+        "accountNumber": { "type": "TEXT", "labelVi": "Số tài khoản", "labelEn": "Account number" },
+        "qrImage": { "type": "IMAGE", "labelVi": "Mã QR", "labelEn": "QR image" }
+      },
+      "value": [
+        {
+          "owner": "NGUYEN VAN HOANG",
+          "bank": "Vietcombank",
+          "accountNumber": "0123 4567 8910",
+          "qrImage": ""
+        },
+        {
+          "owner": "TRAN THI LAN",
+          "bank": "Techcombank",
+          "accountNumber": "1903 5555 6666",
+          "qrImage": ""
+        }
+      ],
+      "config": { "display": "1" }
+    },
+    "rsvpDeadline": {
+      "type": "TEXT",
+      "labelVi": "Hạn RSVP",
+      "labelEn": "RSVP deadline",
+      "required": false,
+      "enabled": true,
+      "value": "01.12.2026",
+      "config": { "display": "1" }
+    },
+    "footerMessage": {
+      "type": "TEXT",
+      "labelVi": "Lời cảm ơn cuối thiệp",
+      "labelEn": "Footer message",
+      "required": false,
+      "enabled": true,
+      "value": "Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi",
+      "config": { "display": "1" }
+    },
+    "footerCredit": {
+      "type": "TEXT",
+      "labelVi": "Dòng credit",
+      "labelEn": "Footer credit",
+      "required": false,
+      "enabled": false,
+      "value": "Made with EventLab",
+      "config": { "display": "0" }
+    },
+    "locale": {
+      "type": "TEXT",
+      "labelVi": "Ngôn ngữ",
+      "labelEn": "Locale",
+      "required": false,
+      "enabled": true,
+      "value": "vi-VN",
+      "config": { "display": "1" }
+    }
+  }
+}

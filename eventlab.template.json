@@ -1,0 +1,9 @@
+{
+  "id": "wedding-template-1",
+  "name": "Nhung Hỷ — Song hỷ nhung đỏ",
+  "entry": "./src/index.tsx",
+  "schema": "./slots.schema.json",
+  "sample": "./sample.json",
+  "defaultExport": "React component receiving { data }",
+  "notes": "Truyền thống Á Đông: phong bì đỏ dấu sáp, cửa vàng 囍, ấn triện hai họ, quạt ảnh và phong bao lì xì mừng cưới."
+}

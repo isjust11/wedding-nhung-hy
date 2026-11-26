@@ -1,0 +1,29 @@
+{
+  "name": "@eventlab/template-wedding-nhung-hy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EventLab template — slug wedding-nhung-hy. Song hỷ nhung đỏ: phong bì, cửa vàng, ấn triện hai họ, quạt ảnh và phong bao mừng cưới.",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./schema": "./slots.schema.json",
+    "./slots.schema.json": "./slots.schema.json",
+    "./sample": "./sample.json",
+    "./eventlab.template.json": "./eventlab.template.json",
+    "./assets/*": "./assets/*"
+  },
+  "peerDependencies": {
+    "@eventlab/effects": "*",
+    "canvas-confetti": "^1.9.0",
+    "framer-motion": "^11.0.0",
+    "next": ">=15",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.2"
+  }
+}
