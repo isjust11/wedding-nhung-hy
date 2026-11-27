@@ -2,7 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AmbientFloaters, AutoScroll, useConfettiPlayer, useInviteMusic } from '@eventlab/effects';
+import { AmbientFloaters, AutoScroll, useConfettiPlayer, useInviteMusic } from '@eventlab/effects-server';
 import { NhungHyProvider, useGuestName, useLowPower, type NhungHyContextValue } from './context';
 import { dictFor, resolveLocale, text, type NhungHyEventData } from './fields';
 import {
