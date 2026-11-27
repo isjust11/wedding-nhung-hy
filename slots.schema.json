@@ -24,6 +24,8 @@
         "fontSans": "\"Montserrat\", \"Be Vietnam Pro\", system-ui, sans-serif",
         "effectConfetti": true,
         "effectEnvelope": true,
+        "effectPetals": true,
+        "effectHearts": true,
         "autoScroll": false,
         "musicEnabled": true
       },

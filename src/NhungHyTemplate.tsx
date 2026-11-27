@@ -2,7 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AutoScroll, useConfettiPlayer, useInviteMusic } from '@eventlab/effects';
+import { AmbientFloaters, AutoScroll, useConfettiPlayer, useInviteMusic } from '@eventlab/effects';
 import { NhungHyProvider, useGuestName, useLowPower, type NhungHyContextValue } from './context';
 import { dictFor, resolveLocale, text, type NhungHyEventData } from './fields';
 import {
@@ -114,6 +114,11 @@ export default function NhungHyTemplate({
     else music.toggleMute();
   };
 
+  // Outside `.nh-column` (overflow: clip) so particles can fill the viewport.
+  // Still show when OS prefers reduced motion — creator toggled the effect on;
+  // density drops via petalCount/heartCount instead of hiding completely.
+  const ambient = opened && !isEditing && (effects.petals || effects.hearts);
+
   return (
     <NhungHyProvider value={ctx}>
       <FontLinks hrefs={fontHrefs} />
@@ -131,6 +136,17 @@ export default function NhungHyTemplate({
           }}
         >
           <Envelope open={opened} opening={opening} onOpen={openInvite} />
+
+          {ambient ? (
+            <AmbientFloaters
+              petals={effects.petals}
+              hearts={effects.hearts}
+              palette="gold"
+              zIndex={40}
+              petalCount={lowPower ? 8 : 18}
+              heartCount={lowPower ? 3 : 5}
+            />
+          ) : null}
 
           <AnimatePresence>
             {opened ? (

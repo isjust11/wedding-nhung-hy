@@ -130,6 +130,8 @@ export function readInviteEffects(data: Record<string, unknown>) {
   return {
     gate: isEffectEnabled(theme, 'envelope'),
     confetti: isEffectEnabled(theme, 'confetti'),
+    petals: isEffectEnabled(theme, 'petals'),
+    hearts: isEffectEnabled(theme, 'hearts'),
     musicEnabled: isEffectEnabled(theme, 'music'),
     musicUrl: typeof theme.musicUrl === 'string' ? theme.musicUrl.trim() : '',
     autoScroll: isEffectEnabled(theme, 'auto-scroll'),
