@@ -102,12 +102,22 @@ export function list<T>(field: Field<T[]> | undefined): T[] {
 }
 
 export function imageUrl(item: unknown): string {
-  if (typeof item === 'string') return item.trim();
+  if (typeof item === 'string') return usableMediaUrl(item.trim());
   if (item && typeof item === 'object' && !isWrapped(item)) {
     const obj = item as { url?: unknown; image?: unknown; src?: unknown };
-    return text(obj.url) || text(obj.image) || text(obj.src);
+    return usableMediaUrl(text(obj.url) || text(obj.image) || text(obj.src));
   }
-  return text(item);
+  return usableMediaUrl(text(item));
+}
+
+/**
+ * Drop legacy `/templates/{slug}/demo/*` paths — those only work if assets were
+ * copied into invite-host `public/`. Prefer bundled `NH.*` / storage URLs instead.
+ */
+export function usableMediaUrl(url: string, fallback = ''): string {
+  if (!url) return fallback;
+  if (url.startsWith('/templates/')) return fallback;
+  return url;
 }
 
 export function isFieldVisible(field: unknown): boolean {

@@ -1,7 +1,7 @@
 'use client';
 
 import { NH } from './assets';
-import { fieldStyle, text } from './fields';
+import { fieldStyle, text, usableMediaUrl } from './fields';
 import { useNhungHy } from './context';
 import Reveal from './Reveal';
 
@@ -9,8 +9,8 @@ export default function Couple() {
   const { data, groom, bride } = useNhungHy();
   const groomTitle = text(data.groomTitle) || 'Trưởng nam';
   const brideTitle = text(data.brideTitle) || 'Thứ nữ';
-  const groomPhoto = text(data.groomPhoto) || NH.groom;
-  const bridePhoto = text(data.bridePhoto) || NH.bride;
+  const groomPhoto = usableMediaUrl(text(data.groomPhoto), NH.groom);
+  const bridePhoto = usableMediaUrl(text(data.bridePhoto), NH.bride);
 
   return (
     <section className="nh-section nh-section--paper" id="nh-couple">

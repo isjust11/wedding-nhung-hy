@@ -1,13 +1,14 @@
 'use client';
 
 import { NH } from './assets';
-import { fieldStyle, text } from './fields';
+import { fieldStyle, text, usableMediaUrl } from './fields';
 import { useNhungHy } from './context';
 
 export default function Hero() {
   const { data, t, groom, bride } = useNhungHy();
   const dateDisplay = text(data.eventDateDisplay);
-  const couplePhoto = text(data.couplePhoto) || text(data.coverImage) || NH.cover;
+  const couplePhoto =
+    usableMediaUrl(text(data.couplePhoto)) || usableMediaUrl(text(data.coverImage)) || NH.cover;
   const shortGroom = groom.split(/\s+/).slice(-2).join(' ') || groom;
   const shortBride = bride.split(/\s+/).slice(-2).join(' ') || bride;
 
