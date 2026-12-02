@@ -28,6 +28,7 @@ import Gifts from './Gifts';
 import Footer from './Footer';
 import Dock from './Dock';
 import Reveal from './Reveal';
+import SectionBreak from './SectionBreak';
 
 function FontLinks({ hrefs }: { hrefs: string[] }) {
   useEffect(() => {
@@ -100,7 +101,10 @@ export default function NhungHyTemplate({
   const finishOpen = useCallback(() => {
     setOpened(true);
     window.setTimeout(playConfetti, 250);
-  }, [playConfetti]);
+    window.setTimeout(() => {
+      document.getElementById('nh-top')?.scrollIntoView({ behavior: lowPower ? 'auto' : 'smooth', block: 'start' });
+    }, lowPower ? 80 : 420);
+  }, [lowPower, playConfetti]);
 
   const openInvite = useCallback(() => {
     if (opening || opened) return;
@@ -115,8 +119,6 @@ export default function NhungHyTemplate({
   };
 
   // Outside `.nh-column` (overflow: clip) so particles can fill the viewport.
-  // Still show when OS prefers reduced motion — creator toggled the effect on;
-  // density drops via petalCount/heartCount instead of hiding completely.
   const ambient = opened && !isEditing && (effects.petals || effects.hearts);
 
   return (
@@ -157,16 +159,25 @@ export default function NhungHyTemplate({
                 transition={{ duration: 0.75 }}
               >
                 <AutoScroll enabled={effects.autoScroll && !isEditing} speed={effects.autoScrollSpeed} />
-                <main>
+                <main id="nh-main">
+                  {/* Cover story */}
                   <Reveal delay={0.05}>
                     <Hero />
                   </Reveal>
+
+                  {/* Who is inviting */}
                   <Reveal delay={0.04}>
                     <Families />
                   </Reveal>
+                  <SectionBreak />
+
+                  {/* The couple */}
                   <Reveal>
                     <Couple />
                   </Reveal>
+                  <SectionBreak />
+
+                  {/* When & where */}
                   <Reveal>
                     <Meta />
                   </Reveal>
@@ -176,15 +187,22 @@ export default function NhungHyTemplate({
                   <Reveal>
                     <Schedule />
                   </Reveal>
+                  <SectionBreak />
+
+                  {/* Memories */}
                   <Reveal>
                     <Gallery />
                   </Reveal>
+                  <SectionBreak />
+
+                  {/* Guest actions */}
                   <Reveal>
                     <Rsvp />
                   </Reveal>
                   <Reveal>
                     <Gifts />
                   </Reveal>
+
                   <Reveal>
                     <Footer />
                   </Reveal>

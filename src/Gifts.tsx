@@ -29,8 +29,12 @@ export default function Gifts() {
   if (!gifts.length) return null;
 
   return (
-    <section className="nh-section nh-velvet" id="nh-gifts">
+    <section className="nh-section nh-velvet" id="nh-gifts" aria-labelledby="nh-gifts-title">
       <p className="nh-kicker">{t.gifts}</p>
+      <h2 id="nh-gifts-title" className="nh-title">
+        {t.gifts}
+      </h2>
+      <p className="nh-lead">{t.giftsLead}</p>
       <button type="button" className="nh-gift__btn" onClick={() => setOpen(true)} aria-expanded={open}>
         <span className="nh-gift__env" aria-hidden="true">
           <span className="nh-gift__env-body" />

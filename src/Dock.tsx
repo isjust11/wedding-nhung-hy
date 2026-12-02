@@ -13,6 +13,10 @@ export default function Dock({
 }) {
   const { t } = useNhungHy();
 
+  const scrollTop = () => {
+    document.getElementById('nh-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="nh-dock">
       {music ? (
@@ -26,6 +30,9 @@ export default function Dock({
           ♪
         </button>
       ) : null}
+      <button type="button" className="nh-dock__btn" onClick={scrollTop} aria-label={t.top}>
+        ↑
+      </button>
     </div>
   );
 }

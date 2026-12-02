@@ -14,18 +14,21 @@ export default function Families() {
   if (!groomFather && !groomMother && !brideFather && !brideMother) return null;
 
   return (
-    <section className="nh-section nh-section--paper" id="nh-families">
+    <section className="nh-section nh-section--paper" id="nh-families" aria-labelledby="nh-families-title">
       <img className="nh-decor-cloud nh-decor-cloud--l" src={NH.cloud} alt="" aria-hidden="true" />
       <img className="nh-decor-cloud nh-decor-cloud--r" src={NH.cloud} alt="" aria-hidden="true" />
       <p className="nh-kicker">{t.families}</p>
+      <h2 id="nh-families-title" className="nh-title nh-title--paper">
+        {t.families}
+      </h2>
       {welcome.length ? (
-        <p className="nh-lead" style={{ marginTop: 14 }} data-slot="welcomeLines">
-          {welcome.join(' ')}
-        </p>
+        <div className="nh-lead nh-lead--stack" data-slot="welcomeLines">
+          {welcome.map((line, i) => (
+            <p key={i}>{line}</p>
+          ))}
+        </div>
       ) : (
-        <p className="nh-lead" style={{ marginTop: 14 }}>
-          lễ thành hôn của con chúng tôi
-        </p>
+        <p className="nh-lead">{t.familiesLead}</p>
       )}
       <div className="nh-families">
         {isFieldVisible(data.groomFather) || isFieldVisible(data.groomMother) ? (

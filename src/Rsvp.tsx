@@ -52,14 +52,16 @@ export default function Rsvp() {
   };
 
   return (
-    <section className="nh-section nh-section--paper nh-rsvp-section" id="nh-rsvp">
-      <p className="nh-kicker"></p>
-      <h2 className="nh-title nh-rsvp-section__title">{t.rsvp}</h2>
+    <section className="nh-section nh-section--paper nh-rsvp-section" id="nh-rsvp" aria-labelledby="nh-rsvp-title">
+      <p className="nh-kicker">{t.rsvp}</p>
+      <h2 id="nh-rsvp-title" className="nh-title nh-rsvp-section__title">
+        {t.rsvp}
+      </h2>
+      <p className="nh-lead">{t.rsvpLead}</p>
       <span className="nh-rsvp-section__rule" aria-hidden="true" />
       {deadline ? (
         <p className="nh-rsvp-section__deadline">
-          {t.rsvpBefore}
-          <span>{deadline}</span>
+          {t.rsvpBefore} <span>{deadline}</span>
         </p>
       ) : null}
 

@@ -94,7 +94,15 @@ export const NHUNG_HY_CSS = `
 .nh-gate__lantern-img--r { animation-delay: 0.55s; }
 @keyframes nh-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 
-.nh-gate__hy { font-size: clamp(4.5rem, 22vw, 6.5rem); margin: 4px 0 10px; position: relative; z-index: 1; }
+.nh-gate__hy {
+  display: block;
+  width: clamp(78px, 24vw, 112px);
+  height: auto;
+  margin: 6px auto 12px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+}
 .nh-gate__title {
   font-family: var(--el-font-sans);
   font-size: 11px;
@@ -105,12 +113,116 @@ export const NHUNG_HY_CSS = `
   z-index: 1;
 }
 .nh-gate__dear {
-  margin-top: 16px;
+  padding-top: 12px;
   font-family: var(--el-font-script);
   font-size: clamp(1.7rem, 6.5vw, 2.2rem);
   color: #fff;
   position: relative;
   z-index: 1;
+}
+.nh-gate__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(72%, 220px);
+  margin: 16px auto 0;
+  position: relative;
+  z-index: 1;
+}
+.nh-gate__divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--el-gold) 75%, transparent),
+    transparent
+  );
+}
+.nh-gate__divider-dot {
+  width: 6px;
+  height: 6px;
+  rotate: 45deg;
+  flex-shrink: 0;
+  background: var(--el-gold);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--el-gold) 55%, transparent);
+}
+.nh-gate__couple {
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+.nh-gate__name {
+  padding: 0;
+  font-family: var(--el-font-script);
+  font-size: clamp(1.85rem, 7.2vw, 2.85rem);
+  letter-spacing: 0.08em;
+  color: #fff;
+  line-height: 1.15;
+}
+.nh-gate__heart {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin: 4px 0 6px;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+.nh-gate__heart-pulse {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  transform-origin: center center;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.7));
+  /* Same approach as lantern sway — plain CSS, not framer-motion (MotionConfig kills FM when OS prefers reduced motion). */
+  animation: nh-heart-beat 1.55s ease-in-out infinite;
+}
+.nh-gate__heart-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  overflow: visible;
+}
+.nh-gate__heart-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid color-mix(in srgb, var(--el-gold) 75%, #fff);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--el-gold) 50%, transparent);
+  animation: nh-heart-radiate 2s ease-out infinite;
+}
+.nh-gate__heart-aura--2 { animation-delay: 0.65s; }
+.nh-gate__heart-aura--3 { animation-delay: 1.3s; }
+@keyframes nh-heart-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.28); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+  60% { transform: scale(1); }
+}
+@keyframes nh-heart-radiate {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
 }
 .nh-gate__envelope {
   margin: 26px auto 0;
@@ -122,6 +234,7 @@ export const NHUNG_HY_CSS = `
 }
 .nh-gate__env-img { width: 100%; height: auto; display: block; }
 .nh-gate__roses {
+  transform: rotate(-7.5deg);
   position: absolute;
   left: -18%;
   bottom: -6%;
@@ -141,14 +254,6 @@ export const NHUNG_HY_CSS = `
   text-transform: uppercase;
   font-size: 11px;
   background: color-mix(in srgb, #000 18%, transparent);
-  position: relative;
-  z-index: 1;
-}
-.nh-gate__pair {
-  margin-top: 14px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  opacity: 0.7;
   position: relative;
   z-index: 1;
 }
@@ -189,16 +294,42 @@ export const NHUNG_HY_CSS = `
   color: var(--el-gold);
   opacity: 0.9;
 }
-.nh-hero__hy { font-size: clamp(3.8rem, 18vw, 5.2rem); margin: 4px 0 8px; }
+.nh-hero__hy {
+  display: block;
+  width: clamp(64px, 18vw, 88px);
+  height: auto;
+  margin: 4px auto 8px;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35));
+}
+.nh-hero__eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--el-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--el-gold);
+}
 .nh-hero__names {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   font-family: var(--el-font-script);
   font-size: clamp(2.5rem, 11vw, 3.35rem);
   line-height: 1.05;
   color: #fff;
 }
+.nh-hero__heart {
+  color: var(--el-gold);
+  font-size: 0.42em;
+  line-height: 1;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+}
 .nh-hero__amp { margin: 0 0.18em; opacity: 0.75; font-size: 0.68em; }
 .nh-hero__date {
-  margin-top: 8px;
+  padding-top: 8px;
   font-family: var(--el-font-sans);
   letter-spacing: 0.28em;
   font-size: 13px;
@@ -249,7 +380,7 @@ export const NHUNG_HY_CSS = `
   object-fit: cover;
 }
 .nh-hero__photo-cap {
-  margin-top: 10px;
+  padding-top: 10px;
   text-align: center;
   color: #6e0f1f;
   font-family: var(--el-font-script);
@@ -262,6 +393,7 @@ export const NHUNG_HY_CSS = `
   color: #9b1b2f;
 }
 .nh-hero__pocket-img {
+  transform: rotate(-7.5deg);
   display: block;
   width: 118%;
   margin: -36% 0 0 -9%;
@@ -310,14 +442,46 @@ export const NHUNG_HY_CSS = `
   font-weight: 600;
   color: #fff;
 }
-.nh-section--paper .nh-title { color: var(--el-ink); }
+.nh-section--paper .nh-title,
+.nh-title--paper { color: var(--el-ink); }
 .nh-lead {
-  margin-top: 12px;
+  margin: 12px auto 0;
+  max-width: 28ch;
   font-size: 14px;
   line-height: 1.7;
   color: color-mix(in srgb, #fff 78%, transparent);
 }
 .nh-section--paper .nh-lead { color: var(--el-muted); }
+.nh-lead--stack {
+  display: grid;
+  gap: 4px;
+}
+.nh-lead--stack p { margin: 0; }
+.nh-break {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(70%, 240px);
+  margin: 8px auto 4px;
+  padding: 4px 0 10px;
+}
+.nh-break__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--el-gold) 70%, transparent),
+    transparent
+  );
+}
+.nh-break__hy {
+  width: 22px;
+  height: auto;
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+}
 
 .nh-families {
   display: grid;
@@ -352,8 +516,10 @@ export const NHUNG_HY_CSS = `
   line-height: 1.45;
 }
 
-.nh-couple { display: grid; gap: 22px; margin-top: 24px; }
+.nh-couple { display: grid; gap: 28px; margin-top: 24px; }
+.nh-person { display: grid; justify-items: center; }
 .nh-person__role {
+  margin-top: 12px;
   font-size: 11px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -366,11 +532,12 @@ export const NHUNG_HY_CSS = `
   color: var(--el-ink);
 }
 .nh-person__photo {
-  margin: 14px auto 0;
+  margin: 0 auto;
   width: 148px;
   height: 148px;
   border-radius: 50%;
   overflow: hidden;
+  box-shadow: 0 12px 28px rgba(110, 15, 31, 0.18);
   border: 3px solid color-mix(in srgb, var(--el-gold) 70%, #fff);
   box-shadow: 0 10px 24px rgba(110, 15, 31, 0.2);
 }
@@ -413,6 +580,13 @@ export const NHUNG_HY_CSS = `
   border: 1px solid color-mix(in srgb, var(--el-gold) 40%, transparent);
   background: color-mix(in srgb, #000 18%, transparent);
   text-align: left;
+}
+.nh-event__index {
+  margin: 0 0 8px;
+  font-family: var(--el-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: color-mix(in srgb, var(--el-gold) 70%, #fff);
 }
 .nh-event__label {
   font-family: var(--el-font-display);
@@ -492,7 +666,6 @@ export const NHUNG_HY_CSS = `
   justify-content: center;
   align-items: flex-end;
   gap: 0;
-  min-height: 220px;
   margin-top: 18px;
   perspective: 800px;
 }
@@ -517,8 +690,7 @@ export const NHUNG_HY_CSS = `
 .nh-fan-wrap:nth-child(4) .nh-fan { transform: rotate(14deg) translateY(18px); }
 
 .nh-rsvp-section {
-  padding-top: 52px;
-  padding-bottom: 40px;
+  padding-top: 22px;
 }
 .nh-rsvp-section__title {
   font-family: var(--el-font-display);
@@ -731,16 +903,17 @@ export const NHUNG_HY_CSS = `
   font-size: 1.7rem;
   color: #fff;
   line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 .nh-footer__names {
-  margin-top: 18px;
+  padding-top: 18px;
   font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--el-gold);
 }
 .nh-footer__credit {
-  margin-top: 22px;
+  padding-top: 22px;
   font-size: 11px;
   opacity: 0.55;
 }

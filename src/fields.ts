@@ -150,13 +150,20 @@ export type Dict = {
   songHy: string;
   dear: string;
   families: string;
+  familiesLead: string;
   groomSide: string;
   brideSide: string;
+  couple: string;
+  venueTitle: string;
   ceremonies: string;
+  ceremoniesLead: string;
   schedule: string;
+  scheduleLead: string;
   calendar: string;
   gallery: string;
+  galleryLead: string;
   rsvp: string;
+  rsvpLead: string;
   rsvpBefore: string;
   nameLabel: string;
   nameRequired: string;
@@ -172,6 +179,7 @@ export type Dict = {
   previewNote: string;
   errorGeneric: string;
   gifts: string;
+  giftsLead: string;
   openGift: string;
   copy: string;
   copied: string;
@@ -187,14 +195,21 @@ const VI: Dict = {
   songHy: 'Song hỷ lâm môn',
   dear: 'Kính gửi',
   families: 'Gia đình hai họ',
+  familiesLead: 'Trân trọng báo tin lễ thành hôn của con chúng tôi',
   groomSide: 'Nhà trai',
   brideSide: 'Nhà gái',
-  ceremonies: 'Các nghi lễ',
-  schedule: 'Chương trình',
+  couple: 'Cô dâu & chú rể',
+  venueTitle: 'Hôn lễ được tổ chức tại',
+  ceremonies: 'Nghi lễ',
+  ceremoniesLead: 'Thời gian và địa điểm từng nghi thức',
+  schedule: 'Chương trình tiệc',
+  scheduleLead: 'Lịch trình trong ngày trọng đại',
   calendar: 'Lịch',
   gallery: 'Kỷ niệm',
+  galleryLead: 'Một vài khoảnh khắc yêu thương',
   rsvp: 'Xác nhận tham dự',
-  rsvpBefore: 'Vui lòng xác nhận trước',
+  rsvpLead: 'Cho chúng tôi biết bạn sẽ đến chung vui',
+  rsvpBefore: 'Vui lòng xác nhận trước ngày',
   nameLabel: 'Tên của bạn',
   nameRequired: 'Vui lòng nhập tên',
   attendingLabel: 'Bạn sẽ tham dự chứ?',
@@ -205,13 +220,14 @@ const VI: Dict = {
   brideGuest: 'Nhà gái',
   submit: 'Gửi xác nhận',
   sending: 'Đang gửi…',
-  thanks: 'Đa tạ quý khách',
+  thanks: 'Xin cảm ơn quý khách',
   previewNote: 'Bản xem trước — RSVP không được lưu',
   errorGeneric: 'Không gửi được. Thử lại nhé.',
   gifts: 'Mừng cưới',
+  giftsLead: 'Nếu tiện, quý khách có thể gửi lời chúc qua phong bao',
   openGift: 'Mở phong bao mừng cưới',
-  copy: 'Sao chép',
-  copied: 'Đã chép',
+  copy: 'Sao chép số tài khoản',
+  copied: 'Đã sao chép',
   directions: 'Chỉ đường',
   musicOn: 'Bật nhạc',
   musicOff: 'Tắt nhạc',
@@ -224,14 +240,21 @@ const EN: Dict = {
   songHy: 'Double happiness',
   dear: 'Dear',
   families: 'Both families',
+  familiesLead: 'Joyfully announce the marriage of our children',
   groomSide: "Groom's family",
   brideSide: "Bride's family",
+  couple: 'Bride & groom',
+  venueTitle: 'The celebration will be held at',
   ceremonies: 'Ceremonies',
-  schedule: 'Schedule',
+  ceremoniesLead: 'Times and places for each ritual',
+  schedule: 'Reception schedule',
+  scheduleLead: 'How the celebration day unfolds',
   calendar: 'Calendar',
-  gallery: 'Gallery',
+  gallery: 'Memories',
+  galleryLead: 'A few treasured moments',
   rsvp: 'RSVP',
-  rsvpBefore: 'Please confirm before',
+  rsvpLead: 'Please let us know if you can join us',
+  rsvpBefore: 'Kindly confirm before',
   nameLabel: 'Your name',
   nameRequired: 'Please enter your name',
   attendingLabel: 'Will you attend?',
@@ -246,8 +269,9 @@ const EN: Dict = {
   previewNote: 'Preview — RSVP is not saved',
   errorGeneric: 'Could not send. Please try again.',
   gifts: 'Wedding gift',
+  giftsLead: 'A digital envelope if you wish to send blessings',
   openGift: 'Open gift envelope',
-  copy: 'Copy',
+  copy: 'Copy account number',
   copied: 'Copied',
   directions: 'Directions',
   musicOn: 'Play music',

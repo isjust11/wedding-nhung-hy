@@ -59,6 +59,7 @@ export default function Schedule() {
         <>
           <p className="nh-kicker">{t.schedule}</p>
           <h2 className="nh-title">{t.schedule}</h2>
+          <p className="nh-lead">{t.scheduleLead}</p>
           <ul className="nh-schedule" data-slot="schedule">
             {items.map((item, i) => (
               <Reveal key={i} as="li" delay={i * 0.06} y={18}>

@@ -14,19 +14,33 @@ export default function Meta() {
   if (!dateDisplay && !venue) return null;
 
   return (
-    <section className="nh-section nh-section--paper nh-meta" id="nh-meta">
-      <p className="nh-kicker">Hôn lễ được tổ chức</p>
+    <section className="nh-section nh-section--paper nh-meta" id="nh-meta" aria-labelledby="nh-meta-title">
+      <p className="nh-kicker">{t.venueTitle}</p>
       {dateDisplay ? (
-        <p className="nh-meta__date" data-slot="eventDateDisplay" style={fieldStyle(data.eventDateDisplay)}>
+        <h2
+          id="nh-meta-title"
+          className="nh-title nh-title--paper nh-meta__date"
+          data-slot="eventDateDisplay"
+          style={fieldStyle(data.eventDateDisplay)}
+        >
           {dateDisplay}
-        </p>
-      ) : null}
+        </h2>
+      ) : (
+        <h2
+          id="nh-meta-title"
+          className="nh-title nh-title--paper nh-meta__venue"
+          data-slot="venue"
+          style={fieldStyle(data.venue)}
+        >
+          {venue}
+        </h2>
+      )}
       {lunar ? (
         <p className="nh-meta__lunar" data-slot="lunarDate" style={fieldStyle(data.lunarDate)}>
-          ( {lunar} )
+          ({lunar})
         </p>
       ) : null}
-      {venue ? (
+      {dateDisplay && venue ? (
         <p className="nh-meta__venue" data-slot="venue" style={fieldStyle(data.venue)}>
           {venue}
         </p>

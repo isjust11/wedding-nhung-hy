@@ -21,14 +21,12 @@ export default function Hero() {
         <span className="nh-hero__side">{t.groomSide}</span>
         <span className="nh-hero__side">{t.brideSide}</span>
       </div>
-      <p className="nh-hy nh-hero__hy" aria-hidden="true">
-        囍
-      </p>
+      <img className="nh-hero__hy" src={NH.hy} alt="" aria-hidden="true" />
+      <p className="nh-hero__eyebrow">{t.songHy}</p>
       <h1 className="nh-hero__names">
         <span data-slot="groomName" style={fieldStyle(data.groomName)}>
           {shortGroom}
         </span>
-        <span className="nh-hero__amp">&</span>
         <span data-slot="brideName" style={fieldStyle(data.brideName)}>
           {shortBride}
         </span>
@@ -44,7 +42,7 @@ export default function Hero() {
         <img className="nh-hero__roses" src={NH.roses} alt="" aria-hidden="true" />
         <div className="nh-hero__card">
           <div className="nh-hero__photo">
-            <img src={couplePhoto} alt="" data-slot="couplePhoto" />
+            <img src={couplePhoto} alt={`${groom} & ${bride}`} data-slot="couplePhoto" />
             <p className="nh-hero__photo-cap">
               {shortGroom} & {shortBride}
             </p>
