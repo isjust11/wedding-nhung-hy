@@ -187,6 +187,9 @@ export type Dict = {
   musicOn: string;
   musicOff: string;
   top: string;
+  prev: string;
+  next: string;
+  close: string;
 };
 
 const VI: Dict = {
@@ -232,6 +235,9 @@ const VI: Dict = {
   musicOn: 'Bật nhạc',
   musicOff: 'Tắt nhạc',
   top: 'Lên đầu thiệp',
+  prev: 'Ảnh trước',
+  next: 'Ảnh sau',
+  close: 'Đóng',
 };
 
 const EN: Dict = {
@@ -277,6 +283,9 @@ const EN: Dict = {
   musicOn: 'Play music',
   musicOff: 'Mute music',
   top: 'Back to top',
+  prev: 'Previous',
+  next: 'Next',
+  close: 'Close',
 };
 
 export function resolveLocale(field: unknown): { lang: 'vi' | 'en'; intl: string } {
