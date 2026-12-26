@@ -57,7 +57,7 @@ export default function Schedule() {
     <section className="nh-section nh-velvet" id="nh-schedule">
       {items.length ? (
         <>
-          <p className="nh-kicker">{t.schedule}</p>
+          <p className="nh-kicker">{t.ourCelebration}</p>
           <h2 className="nh-title">{t.schedule}</h2>
           <ul className="nh-schedule" data-slot="schedule">
             {items.map((item, i) => (

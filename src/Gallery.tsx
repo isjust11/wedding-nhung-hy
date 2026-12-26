@@ -1,27 +1,41 @@
 'use client';
 
-import { NH } from './assets';
-import { imageUrl, list } from './fields';
+import { useState } from 'react';
+import { NH, resolveAsset } from './assets';
+import { imageUrl, isFieldVisible, list } from './fields';
 import { useNhungHy } from './context';
-import Reveal from './Reveal';
+import MediaViewer from './MediaViewer';
 
 export default function Gallery() {
   const { data, t } = useNhungHy();
-  const fromData = list(data.album).map(imageUrl).filter(Boolean);
-  const photos = (fromData.length ? fromData : [...NH.album]).slice(0, 4);
-  if (!photos.length) return null;
+  const [viewing, setViewing] = useState<number | null>(null);
+  const photos = data.album == null ? [...NH.album] : list(data.album).map(imageUrl).filter(Boolean).map(resolveAsset);
+  if (!isFieldVisible(data.album) || !photos.length) return null;
+  const tiles = photos.slice(0, 6);
 
   return (
     <section className="nh-section nh-velvet" id="nh-gallery">
       <p className="nh-kicker">{t.gallery}</p>
-      <h2 className="nh-title">{t.gallery}</h2>
+      <h2 className="nh-title">{t.albumTitle}</h2>
       <div className="nh-gallery" data-slot="album">
-        {photos.map((src, i) => (
-          <Reveal key={i} className="nh-fan-wrap" delay={i * 0.1} y={28}>
-            <img className="nh-fan" src={src} alt="" loading="lazy" />
-          </Reveal>
+        {tiles.map((src, i) => (
+          <button
+            key={`${src}-${i}`}
+            type="button"
+            onClick={() => setViewing(i)}
+            aria-label={`${t.albumTitle} ${i + 1} / ${photos.length}`}
+            aria-haspopup="dialog"
+          >
+            <img src={src} alt="" loading="lazy" />
+            {i === tiles.length - 1 && photos.length > tiles.length && (
+              <span>+{photos.length - tiles.length}</span>
+            )}
+          </button>
         ))}
       </div>
+      {viewing !== null && photos[viewing] && (
+        <MediaViewer items={photos} index={viewing} onSelect={setViewing} onClose={() => setViewing(null)} />
+      )}
     </section>
   );
 }

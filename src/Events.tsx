@@ -11,7 +11,7 @@ export default function Events() {
 
   return (
     <section className="nh-section nh-velvet" id="nh-events">
-      <p className="nh-kicker">{t.ceremonies}</p>
+      <p className="nh-kicker">{t.weddingDay}</p>
       <h2 className="nh-title">{t.ceremonies}</h2>
       <div className="nh-events" data-slot="events">
         {events.map((ev, i) => {
@@ -22,12 +22,13 @@ export default function Events() {
               <article className="nh-event">
                 <h3 className="nh-event__label">{text(ev.label)}</h3>
                 <p className="nh-event__time">
-                  {[text(ev.time), text(ev.dateDisplay)].filter(Boolean).join(' · ')}
+                  <strong>{text(ev.time)}</strong>
+                  {text(ev.dateDisplay)}
                 </p>
                 {place ? <p className="nh-event__place">{place}</p> : null}
                 {maps ? (
                   <a className="nh-event__maps" href={maps} target="_blank" rel="noreferrer">
-                    {t.directions} {text(ev.label)}
+                    {t.directions} ↗
                   </a>
                 ) : null}
               </article>

@@ -23,6 +23,12 @@ export type ScheduleItem = {
   label: Field<string>;
 };
 
+export type VideoItem = {
+  url: Field<string>;
+  title?: Field<string>;
+  poster?: Field<string>;
+};
+
 export type GiftItem = {
   owner: Field<string>;
   bank: Field<string>;
@@ -60,6 +66,8 @@ export type NhungHyEventData = {
   events?: Field<EventItem[]>;
   schedule?: Field<ScheduleItem[]>;
   album?: Field<Array<string | { url?: Field<string>; image?: Field<string> }>>;
+  videos?: Field<Array<string | VideoItem>>;
+  videoUrl?: Field<string>;
   gifts?: Field<GiftItem[]>;
   rsvpDeadline?: Field<string>;
   footerMessage?: Field<string>;
@@ -111,7 +119,8 @@ export function imageUrl(item: unknown): string {
 }
 
 export function isFieldVisible(field: unknown): boolean {
-  if (!isWrapped(field) || !field.config?.display) return true;
+  if (field && typeof field === 'object' && 'enabled' in field && field.enabled === false) return false;
+  if (!isWrapped(field) || field.config?.display == null) return true;
   const d = String(field.config.display);
   return d !== '0' && d !== 'false';
 }
@@ -146,6 +155,19 @@ export type Dict = {
   schedule: string;
   calendar: string;
   gallery: string;
+  albumTitle: string;
+  films: string;
+  filmTitle: string;
+  playFilm: string;
+  filmError: string;
+  openFilm: string;
+  previous: string;
+  next: string;
+  close: string;
+  couple: string;
+  dateAndPlace: string;
+  weddingDay: string;
+  ourCelebration: string;
   rsvp: string;
   rsvpBefore: string;
   nameLabel: string;
@@ -183,6 +205,19 @@ const VI: Dict = {
   schedule: 'Chương trình',
   calendar: 'Lịch',
   gallery: 'Kỷ niệm',
+  albumTitle: 'Album ảnh cưới',
+  films: 'Phim cưới',
+  filmTitle: 'Chuyện đôi mình',
+  playFilm: 'Xem phim cưới',
+  filmError: 'Không phát được video này.',
+  openFilm: 'Mở video gốc',
+  previous: 'Trước',
+  next: 'Tiếp',
+  close: 'Đóng',
+  couple: 'Chú rể & Cô dâu',
+  dateAndPlace: 'Thời gian & Địa điểm',
+  weddingDay: 'Ngày chung đôi',
+  ourCelebration: 'Tiệc mừng',
   rsvp: 'Xác nhận tham dự',
   rsvpBefore: 'Vui lòng xác nhận trước',
   nameLabel: 'Tên của bạn',
@@ -220,6 +255,19 @@ const EN: Dict = {
   schedule: 'Schedule',
   calendar: 'Calendar',
   gallery: 'Gallery',
+  albumTitle: 'Wedding album',
+  films: 'Wedding films',
+  filmTitle: 'Our story',
+  playFilm: 'Watch wedding films',
+  filmError: 'This video could not be played.',
+  openFilm: 'Open original video',
+  previous: 'Previous',
+  next: 'Next',
+  close: 'Close',
+  couple: 'Groom & Bride',
+  dateAndPlace: 'When & Where',
+  weddingDay: 'Our wedding day',
+  ourCelebration: 'Our celebration',
   rsvp: 'RSVP',
   rsvpBefore: 'Please confirm before',
   nameLabel: 'Your name',

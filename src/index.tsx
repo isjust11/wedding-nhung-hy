@@ -11,5 +11,5 @@ export const templateMeta = {
   id: templateId,
   name: 'Nhung Hỷ — Song hỷ nhung đỏ',
   description:
-    'Thiệp truyền thống Á Đông: phong bì đỏ dấu sáp, cửa vàng 囍, ấn triện hai họ, quạt ảnh và phong bao mừng cưới.',
+    'Thiệp đỏ nhung với chữ Hỷ viền vàng, ảnh cưới khung vòm, album và danh sách phim cưới.',
 };

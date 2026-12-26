@@ -23,6 +23,9 @@ import Meta from './Meta';
 import Events from './Events';
 import Schedule from './Schedule';
 import Gallery from './Gallery';
+import { weddingFilms } from './films';
+import Videos from './Videos';
+import MediaViewer from './MediaViewer';
 import Rsvp from './Rsvp';
 import Gifts from './Gifts';
 import Footer from './Footer';
@@ -71,7 +74,8 @@ export default function NhungHyTemplate({
 
   const [opened, setOpened] = useState(!effects.gate || isEditing);
   const [opening, setOpening] = useState(false);
-  const [musicStarted, setMusicStarted] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
+  const [filmIndex, setFilmIndex] = useState<number | null>(null);
   const music = useInviteMusic(effects.musicEnabled, effects.musicUrl);
   const playConfetti = useConfettiPlayer(effects.confetti && !lowPower);
 
@@ -91,10 +95,19 @@ export default function NhungHyTemplate({
     };
   }, [data, eventSlug, guestName, isEditing, lowPower]);
 
+  const films = useMemo(() => weddingFilms(data, ctx.t.films), [data, ctx.t]);
+  const watching = filmIndex !== null && !!films[filmIndex];
+  const playing = effects.musicEnabled && musicOn && !watching;
+
+  // Keep the guest's choice separate from the temporary mute while a film is open.
+  useEffect(() => {
+    if (music.muted === playing) music.toggleMute();
+  }, [music.muted, music.toggleMute, playing]);
+
   const startMusic = useCallback(() => {
     if (!effects.musicEnabled) return;
     music.start();
-    setMusicStarted(true);
+    setMusicOn(true);
   }, [effects.musicEnabled, music]);
 
   const finishOpen = useCallback(() => {
@@ -110,8 +123,8 @@ export default function NhungHyTemplate({
   }, [finishOpen, lowPower, opened, opening, startMusic]);
 
   const toggleSound = () => {
-    if (!musicStarted) startMusic();
-    else music.toggleMute();
+    if (musicOn) setMusicOn(false);
+    else startMusic();
   };
 
   // Outside `.nh-column` (overflow: clip) so particles can fill the viewport.
@@ -159,7 +172,7 @@ export default function NhungHyTemplate({
                 <AutoScroll enabled={effects.autoScroll && !isEditing} speed={effects.autoScrollSpeed} />
                 <main>
                   <Reveal delay={0.05}>
-                    <Hero />
+                    <Hero hasFilms={films.length > 0} />
                   </Reveal>
                   <Reveal delay={0.04}>
                     <Families />
@@ -179,6 +192,11 @@ export default function NhungHyTemplate({
                   <Reveal>
                     <Gallery />
                   </Reveal>
+                  {films.length > 0 && (
+                    <Reveal>
+                      <Videos films={films} onPlay={setFilmIndex} />
+                    </Reveal>
+                  )}
                   <Reveal>
                     <Rsvp />
                   </Reveal>
@@ -191,12 +209,20 @@ export default function NhungHyTemplate({
                 </main>
                 <Dock
                   music={effects.musicEnabled}
-                  playing={musicStarted && !music.muted}
+                  playing={playing}
                   onToggleSound={toggleSound}
                 />
               </motion.div>
             ) : null}
           </AnimatePresence>
+          {watching && (
+            <MediaViewer
+              items={films}
+              index={filmIndex}
+              onSelect={setFilmIndex}
+              onClose={() => setFilmIndex(null)}
+            />
+          )}
         </div>
       </MotionConfig>
     </NhungHyProvider>

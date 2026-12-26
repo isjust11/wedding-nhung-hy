@@ -15,7 +15,7 @@ export default function Meta() {
 
   return (
     <section className="nh-section nh-section--paper nh-meta" id="nh-meta">
-      <p className="nh-kicker">Hôn lễ được tổ chức</p>
+      <p className="nh-kicker">{t.dateAndPlace}</p>
       {dateDisplay ? (
         <p className="nh-meta__date" data-slot="eventDateDisplay" style={fieldStyle(data.eventDateDisplay)}>
           {dateDisplay}

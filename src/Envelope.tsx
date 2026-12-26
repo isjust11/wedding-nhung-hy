@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { NH } from './assets';
 import { useNhungHy } from './context';
+import { text } from './fields';
 
 export default function Envelope({
   open,
@@ -13,7 +14,7 @@ export default function Envelope({
   opening: boolean;
   onOpen: () => void;
 }) {
-  const { t, guestName, groom, bride } = useNhungHy();
+  const { data, t, guestName, groom, bride } = useNhungHy();
 
   return (
     <AnimatePresence>
@@ -36,23 +37,23 @@ export default function Envelope({
             <p className="nh-hy nh-gate__hy" aria-hidden="true">
               囍
             </p>
-            <p className="nh-gate__title">{t.songHy}</p>
-            <p className="nh-gate__dear">
-              {t.dear}
-              {guestName ? ` ${guestName}` : ''}
+            <p className="nh-gate__title" data-slot="envelopeTitle">{text(data.envelopeTitle) || t.songHy}</p>
+            <p className="nh-gate__pair">
+              {groom} <span>&amp;</span> {bride}
             </p>
+            {text(data.eventDateDisplay) && (
+              <p className="nh-gate__date">{text(data.eventDateDisplay)}</p>
+            )}
 
             <button type="button" className="nh-gate__envelope" onClick={onOpen} aria-label={t.openEnvelope}>
               <img className="nh-gate__env-img" src={opening ? NH.envelopeOpen : NH.envelopeClosed} alt="" />
               <img className="nh-gate__roses" src={NH.roses} alt="" aria-hidden="true" />
             </button>
 
+            {guestName && <p className="nh-gate__dear">{t.dear} {guestName}</p>}
             <button type="button" className="nh-gate__cta" onClick={onOpen}>
               {t.openInvite}
             </button>
-            <p className="nh-gate__pair">
-              {groom} · {bride}
-            </p>
           </div>
         </motion.div>
       ) : null}

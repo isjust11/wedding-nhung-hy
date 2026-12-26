@@ -307,6 +307,20 @@
       ],
       "config": { "display": "1" }
     },
+    "videos": {
+      "type": "ARRAY",
+      "labelVi": "Phim cưới",
+      "labelEn": "Wedding films",
+      "required": false,
+      "enabled": true,
+      "itemSchema": {
+        "title": { "type": "TEXT", "labelVi": "Tên video", "labelEn": "Video title" },
+        "url": { "type": "URL", "labelVi": "Link video (MP4, WebM hoặc YouTube)", "labelEn": "Video URL (MP4, WebM or YouTube)" },
+        "poster": { "type": "IMAGE", "labelVi": "Ảnh bìa video", "labelEn": "Video poster" }
+      },
+      "value": [],
+      "config": { "display": "1" }
+    },
     "gifts": {
       "type": "ARRAY",
       "labelVi": "Mừng cưới",

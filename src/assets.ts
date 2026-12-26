@@ -47,3 +47,18 @@ export const NH = {
     src(album07),
   ],
 } as const;
+
+// Demo paths in the admin schema are not files in the host's public directory.
+const demo = '/templates/wedding-nhung-hy/demo/';
+const demoAssets = new Map<string, string>([
+  [demo + 'bia.webp', NH.cover],
+  [demo + 'chu-re.webp', NH.groom],
+  [demo + 'co-dau.webp', NH.bride],
+  [demo + 'film-01.mp4', new URL('../assets/demo/film-01.mp4', import.meta.url).href],
+  [demo + 'film-02.mp4', new URL('../assets/demo/film-02.mp4', import.meta.url).href],
+]);
+NH.album.forEach((url, i) => demoAssets.set(`${demo}album-0${i + 1}.webp`, url));
+
+export function resolveAsset(url: string): string {
+  return demoAssets.get(url) ?? url;
+}

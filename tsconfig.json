@@ -17,5 +17,6 @@
       "@eventlab/effects/catalog": ["../effects/src/catalog.ts"]
     }
   },
+  "files": ["src/assets.d.ts"],
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

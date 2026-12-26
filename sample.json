@@ -1,0 +1,52 @@
+{
+  "locale": "vi-VN",
+  "theme": { "musicEnabled": true, "effectEnvelope": true, "effectConfetti": true },
+  "groomName": "Nguyễn Văn Hoàng",
+  "brideName": "Trần Thị Lan",
+  "groomTitle": "Trưởng nam",
+  "brideTitle": "Thứ nữ",
+  "groomFather": "Ông Nguyễn Văn Bình",
+  "groomMother": "Bà Lê Thị Hoa",
+  "groomAddress": "Ba Đình, Hà Nội",
+  "brideFather": "Ông Trần Văn Phúc",
+  "brideMother": "Bà Phạm Thị Mai",
+  "brideAddress": "Cầu Giấy, Hà Nội",
+  "welcomeLines": ["Trân trọng kính mời quý khách tới dự", "lễ thành hôn của hai con chúng tôi"],
+  "eventDate": "2027-01-16T17:00:00+07:00",
+  "eventDateDisplay": "16.01.2027",
+  "lunarDate": "Mùng 9 tháng Chạp năm Bính Ngọ",
+  "venue": "Trung tâm tiệc cưới",
+  "address": "Ba Đình",
+  "city": "Hà Nội",
+  "mapsUrl": "https://maps.google.com/?q=Ba+Dinh+Ha+Noi",
+  "events": [
+    { "label": "Lễ vu quy", "time": "09:00", "dateDisplay": "16.01.2027", "venue": "Tư gia nhà gái", "address": "Cầu Giấy, Hà Nội", "mapsUrl": "https://maps.google.com/?q=Cau+Giay+Ha+Noi" },
+    { "label": "Lễ thành hôn", "time": "17:00", "dateDisplay": "16.01.2027", "venue": "Tư gia nhà trai", "address": "Ba Đình, Hà Nội", "mapsUrl": "https://maps.google.com/?q=Ba+Dinh+Ha+Noi" }
+  ],
+  "schedule": [
+    { "time": "17h00", "label": "Đón khách" },
+    { "time": "18h00", "label": "Khai tiệc" },
+    { "time": "18h30", "label": "Cắt bánh, rót rượu" },
+    { "time": "19h00", "label": "Giao lưu" }
+  ],
+  "album": [
+    { "url": "/templates/wedding-nhung-hy/demo/album-01.webp" },
+    { "url": "/templates/wedding-nhung-hy/demo/album-02.webp" },
+    { "url": "/templates/wedding-nhung-hy/demo/album-03.webp" },
+    { "url": "/templates/wedding-nhung-hy/demo/album-04.webp" },
+    { "url": "/templates/wedding-nhung-hy/demo/album-05.webp" },
+    { "url": "/templates/wedding-nhung-hy/demo/album-06.webp" },
+    { "url": "/templates/wedding-nhung-hy/demo/album-07.webp" }
+  ],
+  "videos": [
+    { "title": "Ngày mình hẹn ước", "url": "/templates/wedding-nhung-hy/demo/film-01.mp4", "poster": "/templates/wedding-nhung-hy/demo/album-04.webp" },
+    { "title": "Từ nay, mình chung đôi", "url": "/templates/wedding-nhung-hy/demo/film-02.mp4", "poster": "/templates/wedding-nhung-hy/demo/album-07.webp" }
+  ],
+  "gifts": [
+    { "owner": "NGUYEN VAN HOANG", "bank": "Vietcombank", "accountNumber": "0123 4567 8910" },
+    { "owner": "TRAN THI LAN", "bank": "Techcombank", "accountNumber": "1903 5555 6666" }
+  ],
+  "rsvpDeadline": "09.01.2027",
+  "footerMessage": "Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi",
+  "footerCredit": "Made with EventLab"
+}
