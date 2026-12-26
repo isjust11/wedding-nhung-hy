@@ -315,7 +315,7 @@
       "enabled": true,
       "itemSchema": {
         "title": { "type": "TEXT", "labelVi": "Tên video", "labelEn": "Video title" },
-        "url": { "type": "URL", "labelVi": "Link video (MP4, WebM hoặc YouTube)", "labelEn": "Video URL (MP4, WebM or YouTube)" },
+        "url": { "type": "URL", "labelVi": "Video", "labelEn": "Video" },
         "poster": { "type": "IMAGE", "labelVi": "Ảnh bìa video", "labelEn": "Video poster" }
       },
       "value": [],

@@ -9,7 +9,7 @@ Thiệp **Song hỷ nhung đỏ**.
 ## Phim cưới
 
 Đồng bộ lại `slots.schema.json` của mẫu trong trang quản trị để có trường `videos`.
-Mỗi mục cần một `url` (link trực tiếp đến video MP4 hoặc link YouTube cho phép nhúng).
+Mỗi mục lấy `url` từ file video đã upload lên server (MP4, WebM hoặc MOV).
 `title` và `poster` không bắt buộc. Video đầu tiên hiển thị nổi bật sau album.
 
 ```json
